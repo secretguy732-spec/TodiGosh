@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Profile — Gosh{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>👤 My Profile</h1>
+</div>
+<div class="profile-wrap">
+  <div>
+    <div class="profile-card">
+      <div class="profile-avatar" id="profileAvatar">?</div>
+      <div class="profile-name" id="profileName">—</div>
+      <div class="profile-email" id="profileEmail">—</div>
+      <div class="profile-badge" id="profileBadge">Free Account</div>
+    </div>
+    <div class="profile-stats">
+      <div class="pstat"><span id="profileLib">0</span><small>Games Owned</small></div>
+      <div class="pstat"><span id="profileUploads">0</span><small>Uploaded</small></div>
+      <div class="pstat"><span id="profileQuota">2</span><small>Upload Left</small></div>
+      <div class="pstat"><span id="profileJoined">—</span><small>Member Since</small></div>
+    </div>
+    <div class="upgrade-card" id="upgradeCard">
+      <h4>🚀 Upgrade to Publisher Pro</h4>
+      <p>Upload <strong>unlimited games</strong> for only <strong>Rp 37,000 (~$2)</strong> — one-time payment, forever!</p>
+      <button class="btn btn-primary btn-block" onclick="openBuyProModal()">💳 Upgrade Now</button>
+    </div>
+  </div>
+  <div>
+    <div style="margin-bottom:24px">
+      <h3 style="font-size:0.88rem;font-weight:700;color:var(--panel);margin-bottom:12px">🎮 My Published Games</h3>
+      <div id="myUploads"><p style="color:var(--text3);font-size:0.8rem">Loading...</p></div>
+    </div>
+    <div style="margin-bottom:24px">
+      <h3 style="font-size:0.88rem;font-weight:700;color:var(--panel);margin-bottom:12px">♡ Wishlist</h3>
+      <div id="wishlistItems"><p style="color:var(--text3);font-size:0.8rem">Loading...</p></div>
+    </div>
+    <div style="background:var(--bg4);border:1px solid rgba(0,0,0,0.3);border-radius:4px;padding:18px">
+      <h3 style="font-size:0.88rem;font-weight:700;color:var(--panel);margin-bottom:6px">🎁 Generate Redeem Codes</h3>
+      <p style="color:var(--text2);font-size:0.75rem;margin-bottom:12px">Create redeem codes so others can claim your game for free.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <select id="redeemGameSel" style="flex:1;background:rgba(0,0,0,0.3);border:1px solid rgba(78,106,128,0.4);border-radius:2px;padding:7px 10px;color:#fff;font-family:inherit;font-size:0.78rem;outline:none">
+          <option value="">Select your game...</option>
+        </select>
+        <input type="number" id="redeemCount" value="1" min="1" max="20"
+          style="width:64px;background:rgba(0,0,0,0.3);border:1px solid rgba(78,106,128,0.4);border-radius:2px;padding:7px 8px;color:#fff;font-family:inherit;font-size:0.78rem;outline:none;text-align:center"/>
+        <button class="btn btn-primary btn-sm" onclick="doGenRedeem()">Generate</button>
+      </div>
+      <div id="redeemCodesList"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!G.user) { window.location.href = '/'; return; }
+  await loadProfile();
+  const jEl = document.getElementById('profileJoined');
+  if (jEl && G.user.created_at)
+    jEl.textContent = new Date(G.user.created_at).toLocaleDateString('en-US', {month:'short', year:'numeric'});
+});
+</script>
+{% endblock %}

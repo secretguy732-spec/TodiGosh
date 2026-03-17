@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Gosh Sale — Up to 65% Off{% endblock %}
+{% block content %}
+<div class="sale-page-header">
+  <h1>🔥 GOSH SALE — UP TO 65% OFF</h1>
+  <p>Exclusive discounts every <strong>March</strong> &amp; <strong>August</strong> · <span id="saleStatusText"></span></p>
+</div>
+<div class="store-section">
+  <div class="empty-state" id="saleEmpty" style="display:none">
+    <div class="ico">🏷️</div>
+    <h3>Sale Not Active</h3>
+    <p>Gosh Sale runs every <strong>March</strong> and <strong>August</strong>.<br/>Check back then for up to 65% off!</p>
+    <a href="/" class="btn btn-blue">Browse Store</a>
+  </div>
+  <div class="games-grid" id="saleGrid" style="display:none"></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const m = new Date().getMonth() + 1;
+  const names = ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const el = document.getElementById('saleStatusText');
+  if (m === 3 || m === 8) {
+    el.textContent = `✅ Sale active this month (${names[m]})!`;
+    el.style.color = 'var(--sale-text)';
+  } else {
+    const next = [3,8].find(x => x > m) || 3;
+    el.textContent = `⏳ Next sale: ${names[next]}`;
+  }
+  await loadSale();
+});
+</script>
+{% endblock %}

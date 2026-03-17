@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Gosh Store — Game Digital Indonesia{% endblock %}
+{% block content %}
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+  <!-- Sale active version (March/August) -->
+  <div class="hero-banner-fallback" id="heroBannerSale" style="display:none">
+    <div class="hero-banner-overlay"></div>
+    <div class="hero-banner-content">
+      <div class="hero-sale-badge">🔥 Gosh Sale</div>
+      <div class="hero-title">GOSH <span class="accent">SALE</span></div>
+      <div class="hero-big-pct">UP TO 65% OFF</div>
+      <div class="hero-date">March 1 – March 31</div>
+    </div>
+    <!-- Mini sale card top right -->
+    <div class="sale-mini-card show" id="heroSaleMini">
+      <div class="sale-mini-title">GOSH <span style="color:#beee11">SALE</span></div>
+      <div class="sale-mini-pct">65%<br/><span style="font-size:1rem;font-weight:400">OFF</span></div>
+      <div class="sale-mini-dates">March 1ˢᵗ – March 31ˢᵗ</div>
+      <div class="sale-mini-sub">Don't miss our biggest sale of the year! Discounts up to 65% off on hundreds of games.</div>
+      <a href="/sale" class="btn-browse-sale">Browse Sale</a>
+    </div>
+  </div>
+
+  <!-- Normal (non-sale) version -->
+  <div class="hero-banner-fallback" id="heroBannerNormal" style="display:flex">
+    <div class="hero-banner-overlay"></div>
+    <div class="hero-banner-content">
+      <div class="hero-sale-badge">🎮 Platform Game Indonesia</div>
+      <h1 class="hero-title">Discover &amp; Play<br/>Indonesian Games</h1>
+      <p style="color:#acbdd0;font-size:0.88rem;margin-top:8px">Upload, sell, and play original games from Indonesian developers.</p>
+    </div>
+  </div>
+</div>
+
+<!-- STORE SECTIONS -->
+<div class="store-section">
+
+  <!-- Section header -->
+  <div class="store-section-header">
+    <div class="store-section-title">
+      Popular New Releases
+      <span class="section-divider"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <!-- Platform tabs -->
+      <div class="pill-row">
+        <button class="pill on" onclick="setFilter('platform','all',this,'pill')">All</button>
+        <button class="pill"    onclick="setFilter('platform','pc',this,'pill')">PC</button>
+        <button class="pill"    onclick="setFilter('platform','mobile',this,'pill')">Mobile</button>
+        <button class="pill"    onclick="setFilter('platform','all',this,'pill');setFilter('genre','all',null,null)">Free</button>
+      </div>
+      <!-- Categories dropdown area -->
+      <select style="background:rgba(0,0,0,0.3);border:1px solid rgba(78,106,128,0.5);color:var(--text);padding:5px 10px;border-radius:2px;font-family:inherit;font-size:0.72rem;outline:none"
+        onchange="setFilter('genre',this.value)">
+        <option value="all">Categories ▾</option>
+        <option value="action">Action</option>
+        <option value="adventure">Adventure</option>
+        <option value="rpg">RPG</option>
+        <option value="strategy">Strategy</option>
+        <option value="puzzle">Puzzle</option>
+        <option value="simulation">Simulation</option>
+        <option value="sports">Sports</option>
+      </select>
+      <!-- Sort -->
+      <select style="background:rgba(0,0,0,0.3);border:1px solid rgba(78,106,128,0.5);color:var(--text);padding:5px 10px;border-radius:2px;font-family:inherit;font-size:0.72rem;outline:none"
+        onchange="setFilter('sort',this.value)">
+        <option value="new">Newest</option>
+        <option value="popular">Most Popular</option>
+        <option value="rating">Top Rated</option>
+        <option value="price_asc">Price: Low</option>
+        <option value="price_desc">Price: High</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="gamesEmpty" style="display:none">
+    <div class="ico">🎮</div>
+    <h3>No games added yet</h3>
+    <p>Upload your game and be the first to publish on Gosh!</p>
+    <button class="btn btn-blue" onclick="window.location.href='/upload'">Upload Game</button>
+  </div>
+
+  <!-- GAMES GRID -->
+  <div class="games-grid" id="gamesGrid" style="display:none"></div>
+
+  <!-- Load more -->
+  <div style="text-align:center;margin-top:24px" id="loadMoreWrap">
+    <button class="btn btn-outline btn-sm" onclick="loadMore()">Load More</button>
+  </div>
+
+  <!-- Total count -->
+  <div style="text-align:right;margin-top:10px;font-size:0.72rem;color:var(--text3)">
+    <span id="statTotal">0</span> games available
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_js %}
+<script>
+function loadMore(){ G.page++; loadGames(false); }
+</script>
+{% endblock %}

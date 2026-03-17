@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Library — Gosh{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>📚 My Library</h1>
+  <p>All your owned games in one place</p>
+</div>
+<div class="store-section">
+  <div class="empty-state" id="libraryEmpty" style="display:none">
+    <div class="ico">📦</div>
+    <h3>Your library is empty</h3>
+    <p>Buy, grab free games, or redeem a code to start your collection!</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <a href="/" class="btn btn-blue">Browse Store</a>
+      <button class="btn btn-outline" onclick="openModal('redeemModal')">🎁 Redeem Code</button>
+    </div>
+  </div>
+  <div class="games-grid" id="libraryGrid" style="display:none"></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!G.user) { window.location.href = '/'; return; }
+  await loadLibrary();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Game Detail — Gosh{% endblock %}
+{% block content %}
+<div class="detail-wrap">
+  <div id="detailContainer">
+    <div class="empty-state"><div class="spinner" style="margin:0 auto;width:36px;height:36px;border-width:3px"></div></div>
+  </div>
+  <div id="commentsWrap" style="display:none">
+    <div class="comments-wrap">
+      <h3>💬 Reviews & Comments</h3>
+      <div class="comment-form-row" id="commentFormRow">
+        <textarea id="commentText" placeholder="Write a comment..." rows="2"></textarea>
+        <button class="btn btn-blue btn-sm" style="align-self:flex-end" onclick="submitComment({{ game_id }})">Post</button>
+      </div>
+      <div id="commentsList"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadGameDetail({{ game_id }});
+  document.getElementById('commentsWrap').style.display = 'block';
+});
+</script>
+{% endblock %}

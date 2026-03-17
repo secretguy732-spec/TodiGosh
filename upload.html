@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Upload Game — Gosh{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>⬆ Upload & Publish Game</h1>
+  <p>Share your game with the Gosh community</p>
+</div>
+<div style="max-width:620px;margin:0 auto;padding:20px 32px 60px">
+  <div id="quotaInfo" class="quota-info">Checking quota...</div>
+  <div class="form-group">
+    <label>Game Title *</label>
+    <input type="text" id="upTitle" placeholder="Your game name"/>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Platform *</label>
+      <select id="upPlatform">
+        <option value="pc">💻 PC (.exe / .zip / .rar)</option>
+        <option value="mobile">📱 Mobile (.apk)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Genre</label>
+      <select id="upGenre">
+        <option value="action">Action</option>
+        <option value="rpg">RPG</option>
+        <option value="strategy">Strategy</option>
+        <option value="adventure">Adventure</option>
+        <option value="puzzle">Puzzle</option>
+        <option value="simulation">Simulation</option>
+        <option value="sports">Sports</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Price (Rp) — leave empty for free</label>
+    <input type="number" id="upPrice" placeholder="0 = Free" min="0"/>
+    <div class="form-hint">Example: 15000 = Rp 15,000 | 0 = Free</div>
+  </div>
+  <div class="form-group">
+    <label>Description *</label>
+    <textarea id="upDesc" placeholder="Describe your game: features, gameplay, controls..." rows="4"></textarea>
+  </div>
+  <div class="form-group">
+    <label>Thumbnail / Cover (optional)</label>
+    <input type="file" id="thumbInput" accept="image/*" style="display:none"/>
+    <div style="display:flex;align-items:center;gap:12px">
+      <img id="thumbPreview" src="" style="display:none;width:140px;height:80px;object-fit:cover;border-radius:3px;border:1px solid rgba(78,106,128,0.4)"/>
+      <label for="thumbInput" class="btn btn-outline btn-sm" style="cursor:pointer">📷 Choose Image</label>
+    </div>
+    <div class="form-hint">PNG, JPG, WebP (max 10MB)</div>
+  </div>
+  <div class="form-group">
+    <label>Game File * (required)</label>
+    <div class="drop-area" id="dropArea">
+      <input type="file" id="gameFileInput" accept=".exe,.zip,.rar,.7z,.apk,.dmg"/>
+      <div class="drop-icon">📦</div>
+      <div class="drop-text">
+        <strong>Click or drag & drop your game file here</strong><br/>
+        <span style="font-size:0.72rem;color:var(--text3)">PC: .exe .zip .rar .7z | Mobile: .apk | Max 4GB</span>
+      </div>
+    </div>
+    <div class="file-info" id="fileInfo">
+      <span>📦</span>
+      <span class="file-name" id="fileInfoName"></span>
+      <span class="file-size-badge" id="fileInfoSize"></span>
+    </div>
+  </div>
+  <div class="form-error" id="uploadError"></div>
+  <button class="btn btn-primary btn-block btn-lg" id="uploadBtn" onclick="submitUpload()">🚀 Publish Game</button>
+  <div style="margin-top:16px;padding:14px;background:rgba(0,0,0,0.2);border-radius:3px;border:1px solid rgba(0,0,0,0.3);font-size:0.75rem;color:var(--text2);line-height:1.7">
+    <strong style="color:var(--text)">ℹ️ Upload Policy:</strong><br/>
+    • Files are uploaded to Supabase Storage (secure &amp; fast)<br/>
+    • Downloads are protected with signed URLs (1-hour expiry)<br/>
+    • No malware, pirated content, or harmful software<br/>
+    • Free account: max 2 uploads | Pro ($2/Rp 37,000): unlimited
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!G.user) openModal('loginModal');
+  initUpload();
+});
+</script>
+{% endblock %}
